@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ÉCLAT — Fine Jewellery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8A6E2F;
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #161616;
+    --text: #F0EAD6;
+    --text-muted: #8A8070;
+    --border: rgba(201,168,76,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.6rem 4rem;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(8,8,8,0.97); border-bottom: 0.5px solid var(--border); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: 0.35em;
+    color: var(--gold); text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; }
+
+  .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; border: 0.5px solid var(--gold-dim);
+    padding: 0.55rem 1.4rem;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+  /* ─── HERO ────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    width: 0.5px; height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim));
+    margin: 0 auto 2.5rem;
+    animation: lineGrow 1.2s 0.3s ease forwards;
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  @keyframes lineGrow { to { transform: scaleY(1); } }
+
+  .hero-tag {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 1.6rem;
+    opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    opacity: 0; animation: fadeUp 1s 0.8s ease forwards;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+    display: block; font-size: 0.55em; letter-spacing: 0.2em;
+  }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    font-size: 0.8rem; letter-spacing: 0.15em; line-height: 2;
+    color: var(--text-muted); max-width: 460px;
+    opacity: 0; animation: fadeUp 1s 1s ease forwards;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1.4rem; margin-top: 3.2rem; align-items: center;
+    opacity: 0; animation: fadeUp 1s 1.2s ease forwards;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--bg);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 2.8rem; text-decoration: none; font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.7rem;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after {
+    content: ''; display: inline-block;
+    width: 28px; height: 0.5px;
+    background: currentColor; transition: width 0.3s;
+  }
+  .btn-ghost:hover::after { width: 42px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeUp 1s 1.6s ease forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-dot {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: scrollPulse 2s 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  /* ─── SECTION BASE ────────────────── */
+  section { padding: 8rem 4rem; }
+
+  .reveal {
+    opacity: 0; transform: translateY(36px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  .section-label {
+    font-size: 0.62rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold-dim); margin-bottom: 1.2rem;
+  }
+  .divider {
+    width: 40px; height: 0.5px;
+    background: var(--gold-dim); margin: 1.8rem 0;
+  }
+
+  /* ─── ABOUT ───────────────────────── */
+  .about { background: var(--bg); }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative; height: 480px;
+  }
+  .about-box {
+    position: absolute;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+  }
+  .about-box-main {
+    inset: 0 0 40px 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-box-accent {
+    width: 100px; height: 100px;
+    bottom: 0; right: -20px;
+    background: var(--gold); opacity: 0.12;
+  }
+  .diamond-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; color: rgba(201,168,76,0.15);
+    letter-spacing: -0.05em;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--text);
+  }
+  .about-text h2 em { font-style: italic; color: var(--gold); }
+  .about-text p {
+    font-size: 0.85rem; line-height: 2; color: var(--text-muted);
+    margin-top: 1.4rem;
+  }
+
+  .stats {
+    display: flex; gap: 2.5rem; margin-top: 2.8rem;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 0.3rem; display: block;
+  }
+
+  /* ─── COLLECTIONS ─────────────────── */
+  .collections { background: var(--bg2); }
+  .collections-header {
+    max-width: 1100px; margin: 0 auto 4rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .collections-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .collections-header h2 em { font-style: italic; color: var(--gold); }
+  .collections-header a {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-dim); text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+    transition: color 0.3s;
+  }
+  .collections-header a:hover { color: var(--gold); }
+  .collections-header a::after {
+    content: ''; width: 24px; height: 0.5px;
+    background: currentColor; transition: width 0.3s;
+  }
+  .collections-header a:hover::after { width: 36px; }
+
+  .cards-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  }
+
+  .card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    padding: 2.8rem 2.4rem;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.4s;
+  }
+  .card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.4); }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(201,168,76,0.1);
+    line-height: 1; display: block; margin-bottom: 1.2rem;
+  }
+  .card-icon {
+    font-size: 1.6rem; margin-bottom: 1.4rem; display: block;
+    opacity: 0.7;
+  }
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+  .card p {
+    font-size: 0.78rem; line-height: 1.9; color: var(--text-muted);
+  }
+  .card-price {
+    display: inline-block; margin-top: 1.8rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border-bottom: 0.5px solid var(--gold-dim);
+    padding-bottom: 0.3rem;
+  }
+
+  /* ─── PROCESS ─────────────────────── */
+  .process { background: var(--bg); }
+  .process-inner { max-width: 1100px; margin: 0 auto; }
+  .process-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+    text-align: center; margin-bottom: 0.5rem;
+  }
+  .process-inner h2 em { font-style: italic; color: var(--gold); }
+  .process-sub {
+    text-align: center; font-size: 0.78rem;
+    color: var(--text-muted); margin-bottom: 5rem; letter-spacing: 0.05em;
+  }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border: 0.5px solid var(--border);
+  }
+  .step {
+    padding: 2.8rem 2rem;
+    border-right: 0.5px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem; color: var(--gold-dim);
+    letter-spacing: 0.2em; margin-bottom: 1.5rem; display: block;
+  }
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 300;
+    color: var(--text); margin-bottom: 0.8rem;
+  }
+  .step p { font-size: 0.75rem; line-height: 1.9; color: var(--text-muted); }
+
+  /* ─── CTA ─────────────────────────── */
+  .cta-section {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    text-align: center;
+    padding: 8rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'ÉCLAT';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22vw; font-weight: 300;
+    color: rgba(201,168,76,0.025);
+    letter-spacing: 0.2em; white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta-section .section-label { margin-bottom: 1.5rem; }
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300; line-height: 1.1;
+    max-width: 700px; margin: 0 auto 1.5rem;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--gold); }
+  .cta-section p {
+    font-size: 0.82rem; color: var(--text-muted);
+    max-width: 480px; margin: 0 auto 3rem; line-height: 2;
+  }
+
+  /* ─── CONTACT FORM ────────────────── */
+  .contact-form {
+    max-width: 520px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 0;
+    border: 0.5px solid var(--border);
+    position: relative; z-index: 1;
+  }
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .form-field {
+    position: relative;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .form-field:not(:last-child):not(:only-child) {
+    border-right: 0.5px solid var(--border);
+  }
+  .form-field input, .form-field textarea, .form-field select {
+    width: 100%; background: transparent;
+    border: none; outline: none;
+    padding: 1.3rem 1.4rem 0.8rem;
+    color: var(--text); font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem; font-weight: 300;
+    appearance: none;
+  }
+  .form-field textarea { resize: none; height: 90px; }
+  .form-field label {
+    position: absolute; top: 0.7rem; left: 1.4rem;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold-dim);
+    pointer-events: none;
+  }
+  .form-submit {
+    background: var(--gold); color: var(--bg);
+    border: none; cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 1.3rem 2rem; font-weight: 500;
+    transition: background 0.3s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ──────────────────────── */
+  footer {
+    background: var(--bg);
+    border-top: 0.5px solid var(--border);
+    padding: 3.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300; letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── RESPONSIVE ──────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1.4rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { height: 220px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step { border-bottom: 0.5px solid var(--border); }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo"><span>É</span>CLAT</a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Commission a piece</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <p class="hero-tag">Real Gold · Lab-Grown Diamonds · Made to Order</p>
+  <h1 class="hero-title">
+    ÉCLAT
+    <em>Fine Jewellery</em>
+  </h1>
+  <p class="hero-sub">
+    Each piece is crafted exclusively for you — where the brilliance of
+    lab-grown diamonds meets the enduring warmth of real gold.
+  </p>
+  <div class="hero-btns">
+    <a href="#collections" class="btn-primary">Explore Collections</a>
+    <a href="#process" class="btn-ghost">Our Process</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-box about-box-main">
+        <span class="diamond-icon">◆◇◆</span>
+      </div>
+      <div class="about-box about-box-accent"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-label reveal">Our Story</p>
+      <div class="divider reveal reveal-delay-1"></div>
+      <h2 class="reveal reveal-delay-1">
+        Jewellery as personal as<br />
+        <em>your story</em>
+      </h2>
+      <p class="reveal reveal-delay-2">
+        ÉCLAT was born from a belief that fine jewellery should be deeply personal —
+        not mass-produced, but made with intention for a single person in mind.
+        Every ring, pendant, and bracelet we create begins with a conversation.
+      </p>
+      <p class="reveal reveal-delay-2" style="margin-top:0.9rem">
+        We use only certified real gold and ethically sourced lab-grown diamonds
+        — identical in brilliance and hardness to mined stones, but created with
+        a fraction of the environmental footprint.
+      </p>
+      <div class="stats reveal reveal-delay-3">
+        <div>
+          <span class="stat-num">18K</span>
+          <span class="stat-label">Real Gold</span>
+        </div>
+        <div>
+          <span class="stat-num">VS1+</span>
+          <span class="stat-label">Diamond Clarity</span>
+        </div>
+        <div>
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Made to Order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="collections-header reveal">
+    <div>
+      <p class="section-label">Collections</p>
+      <h2>Crafted for<br /><em>every occasion</em></h2>
+    </div>
+    <a href="#contact">View all pieces</a>
+  </div>
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-num">01</span>
+      <span class="card-icon">💍</span>
+      <h3>Solitaire Rings</h3>
+      <p>The understated power of a single stone. Choose your diamond shape, gold karatage, and band profile. Each ring is sized and finished for you alone.</p>
+      <span class="card-price">Starting ₹45,000</span>
+    </div>
+    <div class="card reveal reveal-delay-1">
+      <span class="card-num">02</span>
+      <span class="card-icon">✦</span>
+      <h3>Statement Pendants</h3>
+      <p>Worn close to the heart. Our pendants range from delicate geometric forms to bold drop pieces — all set in 18K gold with lab-grown diamonds.</p>
+      <span class="card-price">Starting ₹28,000</span>
+    </div>
+    <div class="card reveal reveal-delay-2">
+      <span class="card-num">03</span>
+      <span class="card-icon">◈</span>
+      <h3>Bridal Sets</h3>
+      <p>Engagement rings and wedding bands designed together, for a lifetime. Custom engraving, heirloom finishes, and certificate of authenticity included.</p>
+      <span class="card-price">Starting ₹1,20,000</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <p class="section-label reveal" style="text-align:center;">How it works</p>
+    <h2 class="reveal reveal-delay-1">The <em>made-to-order</em> experience</h2>
+    <p class="process-sub reveal reveal-delay-2">From first message to final piece — typically 3 to 5 weeks.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">Step 01</span>
+        <h4>Consultation</h4>
+        <p>Tell us the occasion, your aesthetic, and your budget. We'll share design references and guide you toward the perfect piece.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <span class="step-num">Step 02</span>
+        <h4>Design & Quote</h4>
+        <p>We create a digital render of your jewellery and send you a detailed quote with stone and metal specifications.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="step-num">Step 03</span>
+        <h4>Crafting</h4>
+        <p>Once approved, our master goldsmiths begin crafting your piece by hand. You'll receive updates throughout the process.</p>
+      </div>
+      <div class="step reveal reveal-delay-3" style="border-right:none">
+        <span class="step-num">Step 04</span>
+        <h4>Delivery</h4>
+        <p>Your jewellery arrives in a signature ÉCLAT box with a diamond certificate and care guide. Fully insured shipping.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <p class="section-label reveal">Commission a piece</p>
+  <h2 class="reveal reveal-delay-1">Begin your <em>ÉCLAT</em> story</h2>
+  <p class="reveal reveal-delay-2">Send us a message and our jewellery consultant will respond within 24 hours — no commitment required.</p>
+  <form class="contact-form reveal reveal-delay-2" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Shlok Agarwal" />
+      </div>
+      <div class="form-field">
+        <label>Occasion</label>
+        <input type="text" placeholder="Engagement, Gift..." />
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Email or Instagram Handle</label>
+      <input type="text" placeholder="@yourhandle or email@example.com" />
+    </div>
+    <div class="form-field">
+      <label>Tell us about your dream piece</label>
+      <textarea placeholder="Gold karat, stone size, design inspiration..."></textarea>
+    </div>
+    <button type="submit" class="form-submit">Send Enquiry →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">ÉCLAT</span>
+  <span class="footer-copy">© 2025 ÉCLAT Fine Jewellery · Surat, India</span>
+  <nav class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2a6b4a';
+    btn.style.color = '#E8F5EE';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
